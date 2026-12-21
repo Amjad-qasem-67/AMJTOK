@@ -1,0 +1,1 @@
+لم يتم تضمين gradle-wrapper.jar أو gradlew في هذه الحزمة. افتح المشروع في Android Studio أو أضف Gradle Wrapper من Android Studio قبل تشغيل GitHub Actions.
