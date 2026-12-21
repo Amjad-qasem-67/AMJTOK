@@ -473,28 +473,47 @@ private fun MainShell(
     Scaffold(
         containerColor = Color.Transparent,
         bottomBar = {
-            NavigationBar(
-                containerColor = surface.copy(alpha = .88f),
-                tonalElevation = 0.dp
+            Surface(
+                color = surface.copy(alpha = .92f),
+                tonalElevation = 0.dp,
+                shadowElevation = 12.dp
             ) {
-                NavItem("Home", Icons.Filled.Home, page == Page.HOME) {
-                    onPage(Page.HOME)
-                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .navigationBarsPadding()
+                        .height(64.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    NavItem(
+                        "Home",
+                        Icons.Filled.Home,
+                        page == Page.HOME
+                    ) { onPage(Page.HOME) }
 
-                NavItem("Friends", Icons.Filled.People, page == Page.FRIENDS) {
-                    onPage(Page.FRIENDS)
-                }
+                    NavItem(
+                        "Friends",
+                        Icons.Filled.People,
+                        page == Page.FRIENDS
+                    ) { onPage(Page.FRIENDS) }
 
-                NavItem("Create", Icons.Filled.AddCircle, page == Page.CREATE) {
-                    onPage(Page.CREATE)
-                }
+                    NavItem(
+                        "Create",
+                        Icons.Filled.AddCircle,
+                        page == Page.CREATE
+                    ) { onPage(Page.CREATE) }
 
-                NavItem("Messages", Icons.Filled.ChatBubble, page == Page.MESSAGES) {
-                    onPage(Page.MESSAGES)
-                }
+                    NavItem(
+                        "Messages",
+                        Icons.Filled.ChatBubble,
+                        page == Page.MESSAGES
+                    ) { onPage(Page.MESSAGES) }
 
-                NavItem("Profile", Icons.Filled.AccountCircle, page == Page.PROFILE) {
-                    onPage(Page.PROFILE)
+                    NavItem(
+                        "Profile",
+                        Icons.Filled.AccountCircle,
+                        page == Page.PROFILE
+                    ) { onPage(Page.PROFILE) }
                 }
             }
         }
@@ -605,31 +624,45 @@ private fun NavItem(
     selected: Boolean,
     onClick: () -> Unit
 ) {
-    androidx.compose.material3.NavigationBarItem(
-        selected = selected,
-        onClick = onClick,
-        icon = {
-            Icon(
-                imageVector = icon,
-                contentDescription = label,
-                modifier = Modifier.size(22.dp)
-            )
-        },
-        label = {
-            Text(
-                label,
-                fontSize = 9.sp,
-                maxLines = 1
-            )
-        },
-        colors = androidx.compose.material3.NavigationBarItemDefaults.colors(
-            selectedIconColor = Purple,
-            selectedTextColor = Purple,
-            indicatorColor = Purple.copy(alpha = .16f),
-            unselectedIconColor = Color.Gray,
-            unselectedTextColor = Color.Gray
+    val tint = if (selected) Purple else Color.Gray
+
+    Column(
+        modifier = Modifier
+            .weight(1f)
+            .fillMaxHeight()
+            .clickable { onClick() }
+            .padding(vertical = 7.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Icon(
+            imageVector = icon,
+            contentDescription = label,
+            tint = tint,
+            modifier = Modifier.size(23.dp)
         )
-    )
+
+        Spacer(Modifier.height(3.dp))
+
+        Text(
+            text = label,
+            color = tint,
+            fontSize = 9.sp,
+            maxLines = 1,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal
+        )
+
+        if (selected) {
+            Spacer(Modifier.height(3.dp))
+            Box(
+                Modifier
+                    .width(16.dp)
+                    .height(2.dp)
+                    .clip(CircleShape)
+                    .background(Purple)
+            )
+        }
+    }
 }
 
 @Composable
@@ -778,7 +811,7 @@ private fun VideoScreen(
 ) {
     val context = LocalContext.current
 
-    val player = remember(fileName) {
+    val exoPlayer = remember(fileName) {
         val temp = File(context.cacheDir, fileName)
 
         context.assets.open("videos/$fileName").use { input ->
@@ -794,9 +827,9 @@ private fun VideoScreen(
         }
     }
 
-    DisposableEffect(player) {
+    DisposableEffect(exoPlayer) {
         onDispose {
-            player.release()
+            exoPlayer.release()
         }
     }
 
@@ -829,14 +862,15 @@ private fun VideoScreen(
         AndroidView(
             factory = { ctx ->
                 PlayerView(ctx).apply {
-                    player = this@apply.player
+                    player = exoPlayer
+                    useController = true
                 }
             },
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f),
             update = { view ->
-                view.player = player
+                view.player = exoPlayer
                 view.useController = true
             }
         )
