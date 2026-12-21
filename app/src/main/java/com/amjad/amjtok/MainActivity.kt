@@ -486,34 +486,49 @@ private fun MainShell(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     NavItem(
-                        "Home",
-                        Icons.Filled.Home,
-                        page == Page.HOME
-                    ) { onPage(Page.HOME) }
+                        label = "Home",
+                        icon = Icons.Filled.Home,
+                        selected = page == Page.HOME,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        onPage(Page.HOME)
+                    }
 
                     NavItem(
-                        "Friends",
-                        Icons.Filled.People,
-                        page == Page.FRIENDS
-                    ) { onPage(Page.FRIENDS) }
+                        label = "Friends",
+                        icon = Icons.Filled.People,
+                        selected = page == Page.FRIENDS,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        onPage(Page.FRIENDS)
+                    }
 
                     NavItem(
-                        "Create",
-                        Icons.Filled.AddCircle,
-                        page == Page.CREATE
-                    ) { onPage(Page.CREATE) }
+                        label = "Create",
+                        icon = Icons.Filled.AddCircle,
+                        selected = page == Page.CREATE,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        onPage(Page.CREATE)
+                    }
 
                     NavItem(
-                        "Messages",
-                        Icons.Filled.ChatBubble,
-                        page == Page.MESSAGES
-                    ) { onPage(Page.MESSAGES) }
+                        label = "Messages",
+                        icon = Icons.Filled.ChatBubble,
+                        selected = page == Page.MESSAGES,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        onPage(Page.MESSAGES)
+                    }
 
                     NavItem(
-                        "Profile",
-                        Icons.Filled.AccountCircle,
-                        page == Page.PROFILE
-                    ) { onPage(Page.PROFILE) }
+                        label = "Profile",
+                        icon = Icons.Filled.AccountCircle,
+                        selected = page == Page.PROFILE,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        onPage(Page.PROFILE)
+                    }
                 }
             }
         }
@@ -622,13 +637,13 @@ private fun NavItem(
     label: String,
     icon: ImageVector,
     selected: Boolean,
+    modifier: Modifier = Modifier,
     onClick: () -> Unit
 ) {
     val tint = if (selected) Purple else Color.Gray
 
     Column(
-        modifier = Modifier
-            .weight(1f)
+        modifier = modifier
             .fillMaxHeight()
             .clickable { onClick() }
             .padding(vertical = 7.dp),
@@ -654,6 +669,7 @@ private fun NavItem(
 
         if (selected) {
             Spacer(Modifier.height(3.dp))
+
             Box(
                 Modifier
                     .width(16.dp)
